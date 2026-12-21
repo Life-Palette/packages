@@ -24,3 +24,4 @@ minimumReleaseAgeExclude:
   - '@biomejs/cli-win32-x64@2.5.13'
   - vite@8.3.0
   - metaprobe@0.2.0
+  - '@eosjs/ui@0.5.0'

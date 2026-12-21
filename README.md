@@ -14,6 +14,7 @@
 | [@life-palette/utils](./packages/utils) | 纯函数工具集，零运行时依赖 |
 | [@life-palette/media](./packages/media) | 浏览器端媒体分析 |
 | [@life-palette/uploader](./packages/uploader) | 跨运行时上传工具；按 `/web`、`/uniapp`、`/expo` 子路径使用 |
+| [@life-palette/ui](./packages/ui) | React 界面组件：媒体编辑、标点、地图选点 |
 
 ## 开发
 
@@ -64,7 +65,8 @@ apps/
 packages/
 ├── utils/        # @life-palette/utils 纯函数
 ├── media/        # @life-palette/media 媒体分析
-└── uploader/     # @life-palette/uploader Web / uni-app / Expo 上传
+├── uploader/     # @life-palette/uploader Web / uni-app / Expo 上传
+└── ui/           # @life-palette/ui React 组件
 ```
 
 ## License
