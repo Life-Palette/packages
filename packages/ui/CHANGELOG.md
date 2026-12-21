@@ -1,5 +1,11 @@
 # @life-palette/ui
 
+## 0.1.2
+
+### Patch Changes
+
+- [`548a218`](https://github.com/Life-Palette/packages/commit/548a218bafea255531b210231ab24150e9eb91f7) Thanks [@IceyWu](https://github.com/IceyWu)! - Wrap media thumbnails and the add button onto new rows instead of scrolling horizontally. Keep drag sorting working across rows and center the video icon inside its thumbnail badge.
+
 ## 0.1.1
 
 ### Patch Changes
