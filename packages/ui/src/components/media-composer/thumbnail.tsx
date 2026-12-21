@@ -243,7 +243,7 @@ export function MediaThumbnail({
         {isVideo && (
           <span
             aria-label="视频"
-            className={`${thumbnailBadgeClass}grid size-4 place-items-center`}
+            className={`${thumbnailBadgeClass} grid size-4 place-items-center`}
             data-thumbnail-video-badge
             role="img"
           >
@@ -253,10 +253,7 @@ export function MediaThumbnail({
         {kind === "file" && (
           <span
             aria-hidden
-            className={
-              thumbnailBadgeClass +
-              "flex h-4 items-center px-1 font-medium text-[9px] leading-none"
-            }
+            className={`${thumbnailBadgeClass} flex h-4 items-center px-1 font-medium text-[9px] leading-none`}
             data-thumbnail-file-badge
           >
             {fileLabel}

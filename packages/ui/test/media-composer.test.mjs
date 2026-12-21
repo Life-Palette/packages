@@ -71,3 +71,29 @@ test("empty upload area keeps a standalone width class", () => {
     "empty upload button must fill its column"
   );
 });
+
+test("thumbnails and the add button use a wrapping strip by default", () => {
+  const html = renderToStaticMarkup(
+    createElement(MediaComposer, {
+      onChange: () => undefined,
+      value: {
+        items: [
+          {
+            data: {
+              name: "motion.mp4",
+              sec_uid: "motion",
+              type: "video/mp4",
+              url: "https://example.test/motion.mp4",
+            },
+            id: "photo",
+            type: "existing",
+          },
+        ],
+        markers: {},
+      },
+    })
+  );
+  assert.match(html, /class="flex flex-wrap gap-2 p-1"/);
+  assert.doesNotMatch(html, /overflow-x-auto/);
+  assert.match(html, /text-foreground grid size-4 place-items-center/);
+});

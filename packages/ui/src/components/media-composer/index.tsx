@@ -9,7 +9,7 @@ import {
 } from "@dnd-kit/core";
 import {
   arrayMove,
-  horizontalListSortingStrategy,
+  rectSortingStrategy,
   SortableContext,
 } from "@dnd-kit/sortable";
 import type {} from "@eosjs/ui/jsx-types";
@@ -404,9 +404,9 @@ export function MediaComposer({
               >
                 <SortableContext
                   items={items.map((item) => item.id)}
-                  strategy={horizontalListSortingStrategy}
+                  strategy={rectSortingStrategy}
                 >
-                  <div className="flex flex-nowrap gap-2 overflow-x-auto overscroll-x-contain p-1">
+                  <div className="flex flex-wrap gap-2 p-1">
                     {items.map((item, index) => (
                       <MediaThumbnail
                         canMoveEarlier={index > 0}
