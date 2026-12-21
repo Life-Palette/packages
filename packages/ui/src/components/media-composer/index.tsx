@@ -22,6 +22,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { twMerge as cn } from "tailwind-merge";
 import { MediaItemControls } from "./item-controls";
 import { MapLocationPicker } from "./map-location-picker";
 import { MediaScene, mediaPreviewFrameClass } from "./scene";
@@ -323,10 +324,10 @@ export function MediaComposer({
               <div aria-hidden className={mediaPreviewFrameClass} />
             ) : (
               <button
-                className={
-                  mediaPreviewFrameClass +
+                className={cn(
+                  mediaPreviewFrameClass,
                   "w-full cursor-pointer text-muted-foreground transition-colors hover:bg-muted/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 disabled:cursor-not-allowed"
-                }
+                )}
                 data-empty-media-preview
                 disabled={disabled}
                 onClick={() => inputRef.current?.click()}

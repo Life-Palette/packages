@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { acceptsFile, uploadMediaDraft } from "../dist/index.js";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { acceptsFile, MediaComposer, uploadMediaDraft } from "../dist/index.js";
 
 test("keeps matched MIME and extension rules consistent", () => {
   const unknown = new File(["fixture"], "fixture.PDF");
@@ -51,5 +53,21 @@ test("fails rather than building a topic with an incomplete upload", async () =>
       { items: [{ data: { file }, id: "a", type: "new" }], markers: {} },
       async () => []
     )
+  );
+});
+
+test("empty upload area keeps a standalone width class", () => {
+  const html = renderToStaticMarkup(
+    createElement(MediaComposer, {
+      onChange: () => undefined,
+      value: { items: [], markers: {} },
+    })
+  );
+  const [beforeEmptyButton] = html.split("data-empty-media-preview");
+  const button = beforeEmptyButton.split("<button").at(-1);
+  assert.notEqual(beforeEmptyButton, html);
+  assert.ok(
+    button?.includes(" w-full "),
+    "empty upload button must fill its column"
   );
 });
