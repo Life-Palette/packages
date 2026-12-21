@@ -1,5 +1,11 @@
 # @life-palette/ui
 
+## 0.1.1
+
+### Patch Changes
+
+- [`1b78c88`](https://github.com/Life-Palette/packages/commit/1b78c881c6a4717b9d972551015396cc40ea6e35) Thanks [@IceyWu](https://github.com/IceyWu)! - Make the empty MediaComposer upload area fill its assigned column.
+
 ## 0.1.0
 
 - Initial public release of `MediaComposer` for React 19.
